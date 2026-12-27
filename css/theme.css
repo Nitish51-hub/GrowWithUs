@@ -1,0 +1,66 @@
+/* ==========================================
+   GROW WITH US | SITE-WIDE COLOR THEME
+   Black • Silver Grey • Performance Red
+   Shared by every page except layout remains page-specific.
+========================================== */
+:root{
+  --gwu-black:#09090b;
+  --gwu-bg:#101013;
+  --gwu-panel:#19191e;
+  --gwu-panel-2:#222228;
+  --gwu-silver:#c6c7cc;
+  --gwu-muted:#92949c;
+  --gwu-white:#f5f5f6;
+  --gwu-red:#e32636;
+  --gwu-red-hover:#b81727;
+  --gwu-border:rgba(255,255,255,.12);
+}
+html{background:var(--gwu-black);color-scheme:dark}
+body{background:var(--gwu-black)!important;color:var(--gwu-white)!important}
+header,footer{background:#080809!important;color:var(--gwu-white)!important;border-color:var(--gwu-border)}
+.logo,footer h2{color:var(--gwu-red)!important}
+.navbar a{color:var(--gwu-silver)!important}
+.navbar a:hover,.navbar a:focus{color:var(--gwu-red)!important}
+#cartCount{background:var(--gwu-red)!important;color:#fff!important}
+.banner{background-color:#17171b!important;color:#fff!important}
+.banner h1,.pageTitle h1,.content h1,.login-box h1,.rightSide h1{color:var(--gwu-white)!important}
+body :is(h1,h2,h3,h4){color:var(--gwu-white)}
+body :is(p,small,label,li,.itemInfo p,.orderDetails p){color:var(--gwu-silver)}
+body :is(.cartItem,.cartRight,.emptyCart,.productCard,.card,.review,.delivery,.extraInfo div,.box,.checkoutRight,.popupBox,.sidebar,.content,.profileLeft,.profileRight,.settingCard,.statCard,.summaryCard,.address,.summarySection,.orderCard,.login-box){
+  background:var(--gwu-panel)!important;color:var(--gwu-white)!important;border:1px solid var(--gwu-border);box-shadow:0 8px 25px rgba(0,0,0,.22)
+}
+body :is(.itemInfo p,.rightSide p,.description p,.review p,.emptyCart p,.secure,.profile p,.profileLeft p,.orderDetails p,.summaryCard p){color:var(--gwu-muted)!important}
+body :is(.price,.productCard h2,.rightSide h2,.summaryRow.total,.summaryItem.total,.statCard h3,.settingCard i,.extraInfo i){color:var(--gwu-silver)!important}
+body :is(.filterBtn,.sidebar a,.sidebar button,.saveBtn,.google-btn,.backBtn,.orderStatus button,.cartBtn){
+  background:var(--gwu-panel-2)!important;color:var(--gwu-silver)!important;border:1px solid var(--gwu-border)!important
+}
+body :is(.filterBtn:hover,.filterBtn.active,.sidebar a:hover,.sidebar button:hover,.saveBtn:hover,.cartBtn:hover,.orderStatus button:hover){
+  background:var(--gwu-red)!important;color:white!important;border-color:var(--gwu-red)!important
+}
+body :is(button,.buyBtn,.checkoutBtn,.coupon button,.emptyCart button,.card button,.quantityBox button,#cartBtn,#buyBtn,#placeOrderBtn,.login-btn,.profileLeft button,.settingCard button,.popupBox button,.searchBox button){
+  background:var(--gwu-red)!important;color:white!important;border-color:var(--gwu-red)!important
+}
+body :is(button,.buyBtn,.checkoutBtn,.coupon button,.emptyCart button,.card button,.quantityBox button,#cartBtn,#buyBtn,#placeOrderBtn,.login-btn,.profileLeft button,.settingCard button,.popupBox button,.searchBox button):hover{
+  background:var(--gwu-red-hover)!important;border-color:var(--gwu-red-hover)!important
+}
+body :is(input,textarea,select){
+  background:#101014!important;color:var(--gwu-white)!important;border:1px solid #3a3a42!important
+}
+body :is(input,textarea,select)::placeholder{color:#777982!important}
+body :is(input,textarea,select):focus{outline:none!important;border-color:var(--gwu-red)!important;box-shadow:0 0 0 2px rgba(227,38,54,.12)}
+body :is(table th){background:var(--gwu-red)!important;color:white!important}
+body :is(table td){color:var(--gwu-silver)!important;border-color:var(--gwu-border)!important}
+body table tr:hover{background:#24242a!important}
+body :is(hr){border-color:var(--gwu-border)!important}
+body :is(.address,.motivation){background:var(--gwu-panel)!important;color:var(--gwu-silver)!important;border:1px solid var(--gwu-border)}
+body :is(.delivered,.shipped,.processing){background:var(--gwu-red)!important;color:white!important}
+body :is(.removeBtn,#logoutBtn){background:#7f1723!important;color:white!important}
+body :is(.divider)::before,body :is(.divider)::after{background:var(--gwu-border)!important}
+body :is(.google-btn){background:#222228!important}
+body :is(.fitness-image)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,9,.15),rgba(8,8,9,.35));pointer-events:none}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#101013}
+::-webkit-scrollbar-thumb{background:var(--gwu-red);border-radius:20px}
+@media(max-width:768px){
+  body :is(.cartRight,.checkoutRight){position:static}
+}
