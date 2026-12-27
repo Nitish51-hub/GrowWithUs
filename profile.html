@@ -454,7 +454,8 @@ India
 
     <!-- ================= FOOTER ================= -->
 
-    <footer>
+    <section class="localDbTools" style="max-width:900px;margin:24px auto;padding:20px;background:#181818;border:1px solid #555;border-radius:12px;color:#eee"><h2>Local Database Tools</h2><p>Export a SQLite backup or restore a backup in this browser.</p><button type="button" id="backupDb">Download Database Backup</button><label style="display:block;margin-top:12px">Restore backup <input type="file" id="restoreDb" accept=".sqlite,.db,application/octet-stream"></label></section>
+<footer>
 
         <h2>
 
@@ -478,8 +479,10 @@ India
 
     <!-- ================= JS ================= -->
 
-    <script src="js/dashboard.js"></script>
+    <script src="js/db.js"></script>
+<script src="js/dashboard.js"></script>
 
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));}</script>
 </body>
 
 </html>
