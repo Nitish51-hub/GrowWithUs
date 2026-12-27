@@ -21,6 +21,9 @@ async function init(){
   const SQL=await initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f});
   const bytes=await readBytes(),db=bytes?new SQL.Database(new Uint8Array(bytes)):new SQL.Database();
   db.run("PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,email TEXT NOT NULL UNIQUE,phone TEXT NOT NULL,password_hash TEXT NOT NULL,salt TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'customer',created_at TEXT DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,price REAL NOT NULL,stock INTEGER DEFAULT 0,image TEXT,description TEXT); CREATE TABLE IF NOT EXISTS cart_items(owner_key TEXT NOT NULL,product_id INTEGER NOT NULL,quantity INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(owner_key,product_id)); CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT,order_code TEXT UNIQUE,user_id INTEGER NOT NULL,total REAL NOT NULL,status TEXT DEFAULT 'Processing',address_json TEXT NOT NULL,payment_method TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id INTEGER NOT NULL,product_id INTEGER,name TEXT,price REAL,quantity INTEGER); CREATE TABLE IF NOT EXISTS profiles(user_id INTEGER PRIMARY KEY,dob TEXT,gender TEXT,address TEXT,photo TEXT);");
+  try{db.run("ALTER TABLE orders ADD COLUMN order_code TEXT")}catch(e){}
+  try{db.run("ALTER TABLE orders ADD COLUMN payment_method TEXT")}catch(e){}
+  try{db.run("CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_order_code ON orders(order_code)")}catch(e){}
   const ins=db.prepare("INSERT OR IGNORE INTO products(id,name,category,price,stock,image,description) VALUES(?,?,?,?,?,?,?)");seed.forEach(p=>ins.run(p));ins.free();
   const persist=()=>saveBytes(db.export());
   const api={
