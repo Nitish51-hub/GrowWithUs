@@ -1,0 +1,18 @@
+name: Validate Grow With Us
+on:
+  push:
+    branches: [main, feature/homepage-red-silver-refresh]
+  pull_request:
+    branches: [main]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          for file in js/*.js; do node --check "$file"; done
+          node --check service-worker.js
